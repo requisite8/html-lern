@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тёмное Фэнтези: Мир Тьмы и Тайн</title>
+    <style>
+        /* Основные стили */
+        :root {
+            --main-bg-color: #0a0a0a;
+            --secondary-bg-color: #111111;
+            --accent-color: #8a0303;
+            --text-color: #c9c9c9;
+            --heading-color: #9d0000;
+            --border-color: #2a0000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            background-color: var(--main-bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232a0000' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        /* Навигация */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(138, 3, 3, 0.7);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 10, 10, 0) 0%, var(--main-bg-color) 70%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--heading-color);
+            text-shadow: 0 0 15px rgba(157, 0, 0, 0.7);
+            animation: flicker 5s infinite alternate;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            color: #000;
+            background-color: var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+        
+        /* Секции */
+        section {
+            padding: 5rem 2rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--heading-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        /* О мире */
+        .world-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .world-text {
+            padding: 2rem;
+            background-color: var(--secondary-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+        
+        /* Существа */
+        .creatures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .creature-card {
+            background-color: var(--secondary-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .creature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(138, 3, 3, 0.3);
+        }
+        
+        .creature-img {
+            height: 200px;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .creature-info {
+            padding: 1.5rem;
+        }
+        
+        .creature-info h3 {
+            color: var(--heading-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Галерея */
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background-color: #1a1a1a;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(138, 3, 3, 0.2);
+        }
+        
+        /* Подписка */
+        .newsletter {
+            background-color: var(--secondary-bg-color);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .newsletter-form input {
+            padding: 0.8rem;
+            background-color: #1a1a1a;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            font-family: inherit;
+        }
+        
+        .newsletter-form button {
+            padding: 0.8rem;
+            background-color: var(--accent-color);
+            border: none;
+            color: #000;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #a30404;
+        }
+        
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--secondary-bg-color);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Анимации */
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 15px rgba(157, 0, 0, 0.7);
+            }
+            50% {
+                opacity: 0.8;
+                text-shadow: 0 0 20px rgba(157, 0, 0, 0.9);
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .world-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="#" class="logo">Тёмное Фэнтези</a>
+        <ul class="nav-links">
+            <li><a href="#world">Мир</a></li>
+            <li><a href="#creatures">Существа</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#lore">Лор</a></li>
+        </ul>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <h1>МИР ТЬМЫ И ТАЙН</h1>
+        <p>Приготовься погрузиться в мрачный мир, где древнее зло пробуждается, а герои рождаются из пепла отчаяния.</p>
+        <a href="#explore" class="cta-button">Исследовать Тьму</a>
+    </section>
+
+    <!-- О мире -->
+    <section id="world">
+        <h2 class="section-title">Заброшенный мир</h2>
+        <div class="world-content">
+            <div class="world-text">
+                <p>Когда-то наш мир процветал, но древнее проклятие погрузило его во тьму. Солнце теперь лишь бледное воспоминание, скрытое за вечными тучами. Леса превратились в лабиринты из омертвевших деревьев, а города стали гробницами былого величия.</p>
+                <p>В этих развалинах выживают лишь сильнейшие, а слабые становятся добычей тварей, что кишат в тенях. Но даже в самом мраке теплится надежда - говорят, что древние артефакты могущества все еще скрыты в забытых местах,等待 того, кто осмелится их найти.</p>
+            </div>
+            <div class="world-text">
+                <p>Народы этого мира разделились на тех, кто поклоняется тьме, и тех, кто пытается противостоять ей. Культы древних богов проводят кровавые ритуалы, в то время как последние защитники света ищут утраченные знания, чтобы обратить вспять проклятие.</p>
+                <p>Говорят, что пророчество предсказывает приход избранного, кто сможет восстановить баланс. Но многие сомневаются, что такой герой вообще существует, предпочитая готовиться к вечной ночи, что надвигается на мир.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Существа -->
+    <section id="creatures">
+        <h2 class="section-title">Твари тьмы</h2>
+        <div class="creatures-grid">
+            <div class="creature-card">
+                <div class="creature-img">Тень Войны</div>
+                <div class="creature-info">
+                    <h3>Тень Войны</h3>
+                    <p>Эти гигантские создания бродят по полям былых сражений, питаясь энергией страданий и смерти. Их появление предвещает скорую битву.</p>
+                </div>
+            </div>
+            <div class="creature-card">
+                <div class="creature-img">Шепчущие в тумане</div>
+                <div class="creature-info">
+                    <h3>Шепчущие в тумане</h3>
+                    <p>Бестелесные существа, что обитают в болотах и местах скопления тумана. Своим шепотом они сводят с ума путников, заставляя их сбиваться с пути.</p>
+                </div>
+            </div>
+            <div class="creature-card">
+                <div class="creature-img">Дети Бездны</div>
+                <div class="creature-info">
+                    <h3>Дети Бездны</h3>
+                    <p>Рожденные в глубинах подземелий, эти существа никогда не видели света. Они охотятся используя эхолокацию и чрезвычайно чувствительны к звуку.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery">
+        <h2 class="section-title">Хроники тьмы</h2>
+        <div class="gallery">
+            <div class="gallery-item">Заброшенный собор</div>
+            <div class="gallery-item">Лес потерянных душ</div>
+            <div class="gallery-item">Черный замок</div>
+            <div class="gallery-item">Руины древнего города</div>
+            <div class="gallery-item">Кровавый алтарь</div>
+            <div class="gallery-item">Бездонные пещеры</div>
+        </div>
+    </section>
+
+    <!-- Подписка -->
+    <section class="newsletter">
+        <h2>Присоединяйся к Хроникам Тьмы</h2>
+        <p>Получайте истории из мира тьмы прямо к себе</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Твой магический адрес" required>
+            <button type="submit">Подписаться на Тьму</button>
+        </form>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <p>Тёмное Фэнтези &copy; 2023. Все права защищены тьмой.</p>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Эффект параллакса для герой секции
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.backgroundPosition = `center ${scrolled * 0.5}px`;
+        });
+        
+        // Появление элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за карточками существ
+        document.querySelectorAll('.creature-card').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Наблюдаем за элементами галереи
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.style.opacity = 0;
+            item.style.transform = 'scale(0.9)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
